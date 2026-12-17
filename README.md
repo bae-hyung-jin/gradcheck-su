@@ -18,16 +18,20 @@
 | `gradcheck_gui_clean.py` | Tkinter 화면 |
 | `seowon_core.py` | DB 연결, 조회, 졸업 기준 저장 |
 | `seowon.py` | Selenium 성적 수집과 DB 저장 |
+| `sql/schema.sql` | 테이블, 트리거, 저장 프로시저, 기본 졸업 기준 생성 |
 
 ## 준비물
 
 - Python 3.12, Tkinter, Chrome
 - SQL Server (`localhost:1433`)와 ODBC Driver 18 for SQL Server
-- `univ_calc` 데이터베이스
-  - 테이블: `SubjectCatalog`, `CourseHistory`, `GraduationRule`
-  - 저장 프로시저: `usp_CheckGraduation`
 
-> DB 생성 SQL은 아직 이 저장소에 없습니다.
+## 데이터베이스 만들기
+
+SSMS 같은 SQL 도구에서 `sql/schema.sql`을 실행하면 `univ_calc` 데이터베이스가 만들어집니다. 빈 DB에서 한 번만 실행하세요.
+
+- 테이블: `SubjectCatalog`, `CourseHistory`, `GraduationRule`, `NonSubjectAreaStatus`, `CukiMileageStatus`
+- 트리거: `trg_Autofill` (수강 내역을 넣으면 이수구분과 학점을 자동 입력)
+- 저장 프로시저: `usp_CheckGraduation`, `usp_CheckNonSubject`
 
 ## 실행
 
@@ -37,6 +41,12 @@ source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # DB 비밀번호 입력
 python gradcheck_gui_clean.py
+```
+
+macOS에서 `OpenSSL library could not be loaded` 오류가 나면 이렇게 실행하세요.
+
+```bash
+DYLD_LIBRARY_PATH="$(brew --prefix openssl@3)/lib" python gradcheck_gui_clean.py
 ```
 
 Windows에서는 `seowon.py`와 `seowon_core.py`의 `IS_MAC`을 `False`로 바꾸면 Windows 인증으로 접속합니다.
