@@ -1,0 +1,10 @@
+# 비밀번호
+.env
+
+# 실제 학번과 성적이 들어 있는 크롤링 결과
+all_grade_history.json
+
+venv/
+.venv/
+__pycache__/
+.DS_Store
